@@ -1,0 +1,80 @@
+<div class="hero-section bg-gradient py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 text-white fw-bold mb-4">Balanced News at Your Fingertips</h1>
+        <p class="lead text-white mb-4">
+          Stay informed with news from diverse political perspectives. Browse articles, organize your feeds, and save stories—all in one place.
+        </p>
+        <div class="d-flex gap-3">
+          <%= link_to 'Sign Up', new_user_registration_path, class: 'btn btn-light btn-lg' %>
+          <%= link_to 'Sign In', new_user_session_path, class: 'btn btn-outline-light btn-lg' %>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card shadow-lg">
+          <div class="card-body p-5">
+            <h3 class="mb-4">Key Features</h3>
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <i class="bi bi-globe"></i>
+                <strong>Multi-Country News</strong> - News from 10+ countries
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-newspaper"></i>
+                <strong>Custom Feeds</strong> - Create feeds based on categories, keywords, and more
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-balance-scale"></i>
+                <strong>Political Balance</strong> - See news from left, center, and right perspectives
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-bookmark"></i>
+                <strong>Save Articles</strong> - Build your reading list
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-rss"></i>
+                <strong>RSS Feeds</strong> - Subscribe to your feeds with any RSS reader
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">How It Works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 text-center">
+          <div class="card-body">
+            <div class="display-5 mb-3">1</div>
+            <h5 class="card-title">Create an Account</h5>
+            <p class="card-text">Sign up and set your initial preferences for news categories and countries</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center">
+          <div class="card-body">
+            <div class="display-5 mb-3">2</div>
+            <h5 class="card-title">Customize Your Feeds</h5>
+            <p class="card-text">Create multiple feeds based on keywords, categories, and political leanings</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 text-center">
+          <div class="card-body">
+            <div class="display-5 mb-3">3</div>
+            <h5 class="card-title">Read & Share</h5>
+            <p class="card-text">Browse articles, save them, and subscribe via RSS to your favorite feeds</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

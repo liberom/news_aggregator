@@ -1,0 +1,84 @@
+<div class="container py-5">
+  <div class="row align-items-center mb-4">
+    <div class="col">
+      <h1><%= @feed.name %></h1>
+    </div>
+    <div class="col-auto">
+      <%= link_to 'RSS Feed', dashboard_feed_path(@feed, format: :rss), class: 'btn btn-warning', target: '_blank' %>
+      <%= link_to 'Edit', edit_dashboard_feed_path(@feed), class: 'btn btn-primary' %>
+      <%= link_to 'All Feeds', dashboard_feeds_path, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <p class="mb-1"><strong>Category:</strong> <%= @feed.category.present? ? @feed.category.capitalize : 'Any' %></p>
+      <p class="mb-1"><strong>Country:</strong> <%= @feed.country.present? ? @feed.country.upcase : 'Any' %></p>
+      <% if @feed.query.present? %>
+        <p class="mb-1"><strong>Keyword:</strong> <%= @feed.query %></p>
+      <% end %>
+      <p class="mb-0">
+        <strong>Political Leanings:</strong>
+        <% leanings = [] %>
+        <% leanings << 'Left' if @feed.include_left? %>
+        <% leanings << 'Center' if @feed.include_center? %>
+        <% leanings << 'Right' if @feed.include_right? %>
+        <%= leanings.join(', ') %>
+      </p>
+    </div>
+  </div>
+
+  <% if @articles.any? %>
+    <div class="row g-4">
+      <% @articles.each do |article| %>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100">
+            <% if article.image_url %>
+              <img src="<%= article.image_url %>" class="card-img-top" alt="<%= article.title %>" style="height: 200px; object-fit: cover;">
+            <% end %>
+            <div class="card-body">
+              <div class="d-flex gap-2 mb-2">
+                <span class="badge bg-secondary"><%= article.source %></span>
+                <span class="badge bg-<%= article.political_leaning == 'left' ? 'danger' : article.political_leaning == 'right' ? 'info' : 'secondary' %>">
+                  <%= article.political_leaning.humanize %>
+                </span>
+              </div>
+              <h5 class="card-title"><%= article.title %></h5>
+              <p class="card-text text-muted small"><%= truncate(article.description, length: 80) %></p>
+            </div>
+            <div class="card-footer bg-white border-top">
+              <a href="<%= article.url %>" target="_blank" class="btn btn-sm btn-primary">Read</a>
+              <small class="text-muted"><%= time_ago_in_words(article.published_at) %> ago</small>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @pagy.last_page > 1 %>
+      <nav class="mt-4">
+        <ul class="pagination">
+          <% if @pagy.page > 1 %>
+            <li class="page-item">
+              <%= link_to 'Previous', dashboard_feed_path(@feed, page: @pagy.page - 1), class: 'page-link' %>
+            </li>
+          <% end %>
+
+          <% (1..@pagy.last_page).each do |page_num| %>
+            <li class="page-item <%= 'active' if page_num == @pagy.page %>">
+              <%= link_to page_num, dashboard_feed_path(@feed, page: page_num), class: 'page-link' %>
+            </li>
+          <% end %>
+
+          <% if @pagy.page < @pagy.last_page %>
+            <li class="page-item">
+              <%= link_to 'Next', dashboard_feed_path(@feed, page: @pagy.page + 1), class: 'page-link' %>
+            </li>
+          <% end %>
+        </ul>
+      </nav>
+    <% end %>
+  <% else %>
+    <div class="alert alert-info">No articles in this feed yet.</div>
+  <% end %>
+</div>

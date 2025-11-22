@@ -1,0 +1,74 @@
+<div class="container py-5">
+  <div class="row align-items-center mb-4">
+    <div class="col">
+      <h1>My News Feeds</h1>
+    </div>
+    <div class="col-auto">
+      <%= link_to 'Create New Feed', new_dashboard_feed_path, class: 'btn btn-primary' %>
+      <%= link_to 'Back to News', dashboard_root_path, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+
+  <% if @feeds.any? %>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Feed Name</th>
+            <th>Type</th>
+            <th>Filters</th>
+            <th>Political Leanings</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @feeds.each do |feed| %>
+            <tr>
+              <td>
+                <strong><%= link_to feed.name, dashboard_feed_path(feed) %></strong>
+                <% if feed.is_default %>
+                  <span class="badge bg-success">Default</span>
+                <% end %>
+              </td>
+              <td>
+                <% if feed.query.present? %>
+                  <span class="badge bg-info">Keyword: <%= feed.query %></span>
+                <% elsif feed.category.present? %>
+                  <span class="badge bg-warning text-dark"><%= feed.category.capitalize %></span>
+                <% elsif feed.country.present? %>
+                  <span class="badge bg-primary"><%= feed.country.upcase %></span>
+                <% else %>
+                  <span class="badge bg-secondary">Custom</span>
+                <% end %>
+              </td>
+              <td>
+                <% if feed.category.present? %>
+                  Category: <%= feed.category %>
+                <% end %>
+                <% if feed.country.present? %>
+                  Country: <%= feed.country.upcase %>
+                <% end %>
+              </td>
+              <td>
+                <% leanings = [] %>
+                <% leanings << 'Left' if feed.include_left? %>
+                <% leanings << 'Center' if feed.include_center? %>
+                <% leanings << 'Right' if feed.include_right? %>
+                <%= leanings.join(', ') %>
+              </td>
+              <td>
+                <%= link_to 'View', dashboard_feed_path(feed), class: 'btn btn-sm btn-info' %>
+                <%= link_to 'Edit', edit_dashboard_feed_path(feed), class: 'btn btn-sm btn-warning' %>
+                <%= link_to 'Delete', dashboard_feed_path(feed), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger' %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="alert alert-info">
+      No feeds created yet. <%= link_to 'Create your first feed', new_dashboard_feed_path %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,22 @@
+default: &default
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  adapter: sqlite3
+  database: db/development.sqlite3
+
+test:
+  <<: *default
+  adapter: sqlite3
+  database: db/test.sqlite3
+
+production:
+  <<: *default
+  adapter: postgresql
+  encoding: unicode
+  database: news_aggregator_production
+  username: news_aggregator
+  password: <%= ENV["NEWS_AGGREGATOR_DATABASE_PASSWORD"] %>
+  host: <%= ENV["NEWS_AGGREGATOR_DATABASE_HOST"] %>
+  url: <%= ENV["DATABASE_URL"] %>

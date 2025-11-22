@@ -1,0 +1,94 @@
+<div class="container py-5">
+  <%= form_with(model: [@feed], class: 'needs-validation', novalidate: true) do |form| %>
+    <% if @feed.errors.any? %>
+      <div class="alert alert-danger">
+        <h4><%= pluralize(@feed.errors.count, "error") %> prohibited this feed:</h4>
+        <ul>
+          <% @feed.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <h3 class="mb-4"><%= @feed.new_record? ? 'Create New Feed' : 'Edit Feed' %></h3>
+
+        <div class="mb-3">
+          <%= form.label :name, 'Feed Name' %>
+          <%= form.text_field :name, class: 'form-control', placeholder: 'e.g., Technology News', required: true %>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= form.label :category, 'Category (optional)' %>
+            <%= form.select :category, [
+              ['-- Any --', ''],
+              ['Business', 'business'],
+              ['Entertainment', 'entertainment'],
+              ['General', 'general'],
+              ['Health', 'health'],
+              ['Science', 'science'],
+              ['Sports', 'sports'],
+              ['Technology', 'technology']
+            ], {}, class: 'form-select' %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= form.label :country, 'Country (optional)' %>
+            <%= form.select :country, [
+              ['-- Any --', ''],
+              ['United States', 'us'],
+              ['United Kingdom', 'gb'],
+              ['Canada', 'ca'],
+              ['Australia', 'au'],
+              ['Germany', 'de'],
+              ['France', 'fr'],
+              ['India', 'in'],
+              ['Japan', 'jp'],
+              ['Russia', 'ru'],
+              ['Brazil', 'br']
+            ], {}, class: 'form-select' %>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :query, 'Keyword Search (optional)' %>
+          <%= form.text_field :query, class: 'form-control', placeholder: 'e.g., Artificial Intelligence' %>
+          <small class="text-muted">Search for articles containing this keyword</small>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header bg-light">
+            <h5 class="mb-0">Political Leaning Preferences</h5>
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-2">
+              <%= form.check_box :include_left, class: 'form-check-input' %>
+              <%= form.label :include_left, 'Left-leaning sources', class: 'form-check-label' %>
+            </div>
+            <div class="form-check mb-2">
+              <%= form.check_box :include_center, class: 'form-check-input' %>
+              <%= form.label :include_center, 'Center-leaning sources', class: 'form-check-label' %>
+            </div>
+            <div class="form-check">
+              <%= form.check_box :include_right, class: 'form-check-input' %>
+              <%= form.label :include_right, 'Right-leaning sources', class: 'form-check-label' %>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          <%= form.check_box :is_default, class: 'form-check-input' %>
+          <%= form.label :is_default, 'Set as default feed', class: 'form-check-label' %>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+          <%= link_to 'Cancel', dashboard_feeds_path, class: 'btn btn-secondary' %>
+          <%= form.submit (@feed.new_record? ? 'Create Feed' : 'Update Feed'), class: 'btn btn-primary' %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

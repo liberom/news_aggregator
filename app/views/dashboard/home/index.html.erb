@@ -1,0 +1,114 @@
+<div class="container-fluid py-5">
+  <div class="row align-items-center mb-4">
+    <div class="col">
+      <h1 class="mb-0">News Feed</h1>
+    </div>
+    <div class="col-auto">
+      <%= link_to 'Preferences', dashboard_preferences_path, class: 'btn btn-outline-primary' %>
+      <%= link_to 'My Feeds', dashboard_feeds_path, class: 'btn btn-primary' %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-3 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Quick Stats</h5>
+          <p class="mb-1">
+            <strong>Total Articles:</strong> <%= current_user.articles.count %>
+          </p>
+          <p class="mb-1">
+            <strong>Saved:</strong> <%= current_user.articles.saved.count %>
+          </p>
+          <p class="mb-0">
+            <strong>Your Feeds:</strong> <%= current_user.feeds.count %>
+          </p>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-body">
+          <h6 class="card-title">Filter by Political Leaning</h6>
+          <div class="btn-group-vertical w-100" role="group">
+            <a href="?filters[political_leaning]=left" class="btn btn-sm btn-outline-danger text-start">
+              Left Wing
+            </a>
+            <a href="?filters[political_leaning]=center" class="btn btn-sm btn-outline-secondary text-start">
+              Center
+            </a>
+            <a href="?filters[political_leaning]=right" class="btn btn-sm btn-outline-info text-start">
+              Right Wing
+            </a>
+            <a href="<%= dashboard_articles_path %>" class="btn btn-sm btn-outline-dark text-start">
+              All
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <%= link_to 'Refresh Feed', '#', class: 'btn btn-success mb-3', onclick: "FetchNewsJob.perform_later(#{current_user.id})" %>
+
+      <% if @articles.any? %>
+        <div class="row g-4">
+          <% @articles.each do |article| %>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <% if article.image_url %>
+                  <img src="<%= article.image_url %>" class="card-img-top" alt="<%= article.title %>" style="height: 200px; object-fit: cover;">
+                <% end %>
+                <div class="card-body">
+                  <div class="d-flex gap-2 mb-2">
+                    <span class="badge bg-secondary"><%= article.source %></span>
+                    <span class="badge bg-<%= article.political_leaning == 'left' ? 'danger' : article.political_leaning == 'right' ? 'info' : 'secondary' %>">
+                      <%= article.political_leaning.humanize %>
+                    </span>
+                    <span class="badge bg-primary"><%= article.country.upcase %></span>
+                  </div>
+                  <h5 class="card-title"><%= link_to article.title, dashboard_article_path(article) %></h5>
+                  <p class="card-text text-muted small"><%= truncate(article.description, length: 100) %></p>
+                  <p class="card-text"><small class="text-muted"><%= time_ago_in_words(article.published_at) %> ago</small></p>
+                </div>
+                <div class="card-footer bg-white border-top">
+                  <a href="<%= article.url %>" target="_blank" class="btn btn-sm btn-outline-primary">Read Full Article</a>
+                  <% if article.saved_at %>
+                    <%= button_to 'Unsave', unsave_dashboard_article_path(article), method: :delete, class: 'btn btn-sm btn-outline-warning' %>
+                  <% else %>
+                    <%= button_to 'Save', save_dashboard_article_path(article), method: :post, class: 'btn btn-sm btn-outline-secondary' %>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <% if @pagy.last_page > 1 %>
+          <nav class="mt-4">
+            <ul class="pagination">
+              <% if @pagy.page > 1 %>
+                <li class="page-item">
+                  <%= link_to 'Previous', dashboard_root_path(page: @pagy.page - 1), class: 'page-link' %>
+                </li>
+              <% end %>
+
+              <% (1..@pagy.last_page).each do |page_num| %>
+                <li class="page-item <%= 'active' if page_num == @pagy.page %>">
+                  <%= link_to page_num, dashboard_root_path(page: page_num), class: 'page-link' %>
+                </li>
+              <% end %>
+
+              <% if @pagy.page < @pagy.last_page %>
+                <li class="page-item">
+                  <%= link_to 'Next', dashboard_root_path(page: @pagy.page + 1), class: 'page-link' %>
+                </li>
+              <% end %>
+            </ul>
+          </nav>
+        <% end %>
+      <% else %>
+        <div class="alert alert-info">No articles found. Check back later or adjust your preferences.</div>
+      <% end %>
+    </div>
+  </div>
+</div>

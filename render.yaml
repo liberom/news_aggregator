@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: news-aggregator
+    runtime: ruby
+    runtimeVersion: 3.3.5
+    buildCommand: |
+      bundle install
+      bundle exec rails assets:precompile
+      bundle exec rails db:migrate
+    startCommand: bundle exec puma -t 5:5 -w 1 -b tcp://0.0.0.0:$PORT
+    plan: standard
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: news-aggregator-db
+          property: connectionString
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_LOG_TO_STDOUT
+        value: true
+      - key: NEWS_API_KEY
+        sync: false
+      - key: SECRET_KEY_BASE
+        generateValue: true
+
+  - type: pserv
+    name: news-aggregator-redis
+    runtime: redis
+    plan: standard
+    ipAllowList: []
+
+  - type: postgres
+    name: news-aggregator-db
+    plan: standard
+    version: 14
+    databaseName: news_aggregator_production
+    user: news_aggregator
+
+databases:
+  - name: news-aggregator-db
+    plan: standard
+    version: 14
