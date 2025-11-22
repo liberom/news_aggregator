@@ -1,5 +1,7 @@
 <div class="container py-5">
-  <%= form_with(model: [@feed], class: 'needs-validation', novalidate: true) do |form| %>
+  <% url = @feed.new_record? ? dashboard_feeds_path : dashboard_feed_path(@feed) %>
+  <% method = @feed.new_record? ? :post : :patch %>
+  <%= form_with(model: @feed, local: true, url: url, method: method, class: 'needs-validation', novalidate: true) do |form| %>
     <% if @feed.errors.any? %>
       <div class="alert alert-danger">
         <h4><%= pluralize(@feed.errors.count, "error") %> prohibited this feed:</h4>
