@@ -9,7 +9,7 @@ FactoryBot.define do
     image_url { "https://via.placeholder.com/400x300" }
     author { Faker::Name.name }
     published_at { Time.current - 1.day }
-    political_leaning { %w[left center right].sample }
+    political_leaning { %i[left center right].sample }
     country { %w[us gb ca au].sample }
     category { %w[business technology health sports].sample }
   end

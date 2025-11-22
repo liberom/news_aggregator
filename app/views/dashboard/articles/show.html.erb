@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="article-detail">
+    <h1><%= @article.title %></h1>
+
+    <div class="article-meta">
+      <span class="source"><%= @article.source %></span>
+      <span class="author"><%= @article.author %></span>
+      <span class="published"><%= @article.published_at.strftime('%B %d, %Y') %></span>
+    </div>
+
+    <% if @article.image_url %>
+      <%= image_tag @article.image_url, alt: @article.title, class: 'article-image' %>
+    <% end %>
+
+    <div class="article-content">
+      <p><%= @article.description %></p>
+      <%= simple_format(@article.content) %>
+    </div>
+
+    <div class="article-footer">
+      <p>
+        <strong>Category:</strong> <%= @article.category %><br>
+        <strong>Political Leaning:</strong> <%= @article.political_leaning %><br>
+        <strong>Country:</strong> <%= @article.country %>
+      </p>
+
+      <div class="actions">
+        <% if @article.saved_at.present? %>
+          <%= link_to 'Remove from Saved', unsave_dashboard_article_path(@article), method: :delete, class: 'btn btn-secondary' %>
+        <% else %>
+          <%= link_to 'Save Article', save_dashboard_article_path(@article), method: :post, class: 'btn btn-primary' %>
+        <% end %>
+        <%= link_to 'Back to Articles', dashboard_articles_path, class: 'btn btn-light' %>
+        <%= link_to 'View Original', @article.url, target: '_blank', class: 'btn btn-outline-primary' %>
+      </div>
+    </div>
+  </div>
+</div>
