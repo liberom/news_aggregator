@@ -52,18 +52,19 @@ RSpec.describe Feed, type: :model do
     let(:feed) { create(:feed, user: user, category: 'technology', include_left: true, include_center: false, include_right: false) }
 
     it 'returns filtered articles' do
+      # Feed is created with: category='technology', include_left=true, include_center=false, include_right=false
       tech_left = create(:article, user: user, category: 'technology', political_leaning: :left)
       tech_center = create(:article, user: user, category: 'technology', political_leaning: :center)
       business_left = create(:article, user: user, category: 'business', political_leaning: :left)
 
       articles = feed.articles
       expect(articles).to include(tech_left)
-      expect(articles).not_to include(tech_center)
-      expect(articles).not_to include(business_left)
+      expect(articles).not_to include(tech_center) # Center is excluded by feed preferences
+      expect(articles).not_to include(business_left) # Business category is excluded by feed
     end
 
     it 'respects political leaning preferences' do
-      feed.update(include_left: true, include_center: true, include_right: false)
+      feed.update(include_left: true, include_center: true, include_right: false, category: nil)
       left = create(:article, user: user, political_leaning: :left)
       center = create(:article, user: user, political_leaning: :center)
       right = create(:article, user: user, political_leaning: :right)
@@ -74,9 +75,10 @@ RSpec.describe Feed, type: :model do
     end
 
     it 'filters by country when specified' do
-      feed.update(country: 'us', category: nil)
-      us_article = create(:article, user: user, country: 'us')
-      gb_article = create(:article, user: user, country: 'gb')
+      # Update feed to allow all political leanings and specify country
+      feed.update(country: 'us', category: nil, include_left: true, include_center: true, include_right: true)
+      us_article = create(:article, user: user, country: 'us', political_leaning: :center)
+      gb_article = create(:article, user: user, country: 'gb', political_leaning: :center)
 
       articles = feed.articles
       expect(articles).to include(us_article)

@@ -8,7 +8,7 @@ class Feed < ApplicationRecord
   scope :custom_feeds, -> { where(is_default: false) }
 
   def articles
-    articles = Article.where(user: user)
+    articles = user.articles
     articles = articles.by_category(category) if category.present?
     articles = articles.by_country(country) if country.present?
 
